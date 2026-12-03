@@ -108,6 +108,12 @@ function PanoramaViewer({ onReady, onError, onDirection }) {
     onDirection.current = (direction) => {
       const controls = controlsRef.current;
       if (!controls) return;
+      if (direction === 'reset') {
+        cameraRef.current.position.set(0, 0, 0.1);
+        controls.target.set(0, 0, 0);
+        controls.update();
+        return;
+      }
       const offset = new THREE.Vector3();
       offset.copy(cameraRef.current.position).sub(controls.target);
       const spherical = new THREE.Spherical().setFromVector3(offset);
@@ -249,7 +255,7 @@ function App() {
             <div className="control-group">
               <div className="control-label"><span>Quick actions</span></div>
               <div className="quick-actions">
-                <button onClick={() => { setZoom(100); window.dispatchEvent(new CustomEvent('tourvirtu:zoom', { detail: 100 })); rotate('right'); }}><RotateCcw size={15} /> Reset view</button>
+                <button onClick={() => { setZoom(100); window.dispatchEvent(new CustomEvent('tourvirtu:zoom', { detail: 100 })); rotate('reset'); }}><RotateCcw size={15} /> Reset view</button>
                 <button onClick={toggleFullscreen}><Maximize2 size={15} /> Fullscreen</button>
               </div>
             </div>
