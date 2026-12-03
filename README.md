@@ -41,3 +41,5 @@ In the repository, open **Settings → Pages** and set **Build and deployment �
 ## Credits
 
 The initial demo panorama is loaded from the Photo Sphere Viewer sample assets. Replace it with your own equirectangular 360° panorama when creating a tour.
+
+> Deployment pipeline: GitHub Actions (Vite build) — GitHub Pages source is configured to GitHub Actions.
