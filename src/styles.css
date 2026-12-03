@@ -81,3 +81,57 @@ a{color:inherit;text-decoration:none}
 @media(max-width:850px){.topbar{padding:0 22px}.top-nav{gap:17px}.beta-pill{display:none}.hero{padding:70px 24px 65px}.orbit-one{right:-100px}.orbit-two{right:-45px}.tour-section{padding:20px 22px 65px}.tour-layout{grid-template-columns:1fr}.viewer-frame{height:430px}.control-panel{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.panel-header{grid-column:1/-1}.control-group{margin-top:20px}.panel-divider{display:none}.panel-tip{margin-top:20px}.how-section{padding:30px 22px 65px}.footer{margin:0 22px}}
 @media(max-width:560px){.topbar{height:65px;padding:0 17px}.top-nav{display:none}.top-actions{gap:0}.nav-cta{padding:10px 12px;font-size:10px}.hero{padding:61px 19px 60px;min-height:340px}.hero h1{font-size:43px;letter-spacing:-2.5px}.hero-description{font-size:13px;max-width:95%}.hero-meta{flex-wrap:wrap;gap:10px;font-size:9px}.hero-index{right:20px;bottom:23px}.orbit-one{width:270px;height:270px;right:-140px;top:25px}.orbit-two{width:200px;height:200px;right:-105px;top:60px}.tour-section{padding:15px 15px 55px}.section-heading h2{font-size:23px}.tour-status{font-size:9px}.viewer-frame{height:340px;border-radius:10px}.viewer-caption{font-size:9px}.control-panel{padding:17px;grid-template-columns:1fr 1fr;gap:0 12px}.panel-header h3{font-size:15px}.direction-pad{width:145px;height:135px}.quick-actions{grid-template-columns:1fr}.panel-tip{font-size:8px}.how-section{padding:25px 17px 55px}.how-heading h2{font-size:24px}.feature-grid{grid-template-columns:1fr;gap:10px;margin-top:24px}.feature-card{padding:18px}.feature-card h3{margin-top:12px}.footer{margin:0 17px;flex-wrap:wrap;gap:14px}.footer>span:last-child{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Discoverable places and multi-stop tour */
+.destinations-section{max-width:1240px;margin:0 auto;padding:38px 34px 76px;border-top:1px solid var(--line)}
+.discover-heading{display:flex;align-items:end;justify-content:space-between;gap:24px}
+.discover-heading h2{font:700 29px Manrope,sans-serif;letter-spacing:-1.1px;margin:8px 0 7px}
+.discover-heading p{color:#8998a5;font-size:12px;margin:0}
+.place-count{display:flex;align-items:center;gap:12px;color:#82939d;font-size:10px;line-height:1.5}
+.place-count strong{font:700 32px Manrope;color:var(--mint)}
+.discover-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:26px 0 20px}
+.place-search{height:46px;display:flex;align-items:center;gap:11px;flex:1;max-width:470px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:#111a23;color:#81929d}
+.place-search:focus-within{border-color:rgba(128,224,192,.55);box-shadow:0 0 0 3px rgba(128,224,192,.07)}
+.place-search input{width:100%;min-width:0;background:none;border:0;outline:0;color:#edf2f7;font-size:12px}
+.place-search input::placeholder{color:#72818d}
+.place-search kbd{border:1px solid var(--line);border-radius:4px;padding:2px 6px;font-size:10px;color:#72818d}
+.category-filters{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.filter-chip{border:1px solid var(--line);border-radius:30px;background:#111a23;color:#9aabb5;padding:9px 13px;font-size:10px;transition:.2s}
+.filter-chip:hover,.filter-chip.selected{border-color:rgba(128,224,192,.45);background:rgba(128,224,192,.1);color:var(--mint)}
+.place-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.place-card{overflow:hidden;border:1px solid var(--line);border-radius:13px;background:linear-gradient(150deg,#131e27,#0f171f);transition:transform .2s,border-color .2s}
+.place-card:hover{transform:translateY(-3px);border-color:rgba(128,224,192,.32)}
+.place-image-button{position:relative;display:block;width:100%;height:150px;padding:0;border:0;overflow:hidden;background:#1b2b32;text-align:left}
+.place-image-button img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s}
+.place-card:hover .place-image-button img{transform:scale(1.045)}
+.image-badge{position:absolute;left:11px;top:11px;display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #ffffff2a;border-radius:30px;background:#08120fbb;color:#d8f7eb;font-size:8px;letter-spacing:1px}
+.place-open{position:absolute;right:11px;bottom:11px;width:31px;height:31px;display:grid;place-items:center;border:1px solid #ffffff40;border-radius:8px;background:#08120fbb;color:white}
+.place-card-body{padding:14px}
+.place-location{display:flex;align-items:center;gap:5px;color:#91a49f;font-size:9px;letter-spacing:.5px}
+.place-location svg{color:var(--mint)}
+.place-card h3{font:700 15px Manrope,sans-serif;margin:8px 0 6px;letter-spacing:-.35px}
+.place-card p{min-height:48px;color:#8796a3;font-size:10px;line-height:1.65;margin:0}
+.place-card-footer{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:14px;padding-top:11px;border-top:1px solid var(--line)}
+.place-card-footer>span{color:#7e908e;font-size:9px}
+.place-card-footer button{display:flex;align-items:center;gap:3px;padding:0;border:0;background:none;color:var(--mint);font-size:9px;font-weight:700;white-space:nowrap}
+.empty-search{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:9px;padding:42px 15px;border:1px dashed var(--line);border-radius:12px;color:#8796a3;font-size:11px}
+.empty-search svg{color:var(--mint)}.empty-search strong{color:#eaf1f3;font:700 15px Manrope}
+.empty-search button{margin-top:5px;border:1px solid rgba(128,224,192,.3);border-radius:7px;background:rgba(128,224,192,.08);color:var(--mint);padding:8px 12px;font-size:10px}
+.tour-subtitle{color:#8998a5;font-size:11px;margin:7px 0 0;max-width:580px;line-height:1.6}
+.stop-navigation{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin-top:10px;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#111a23}
+.stop-nav-button{display:flex;align-items:center;gap:9px;min-width:0;padding:3px;border:0;background:none;color:#cbd8dc;text-align:left}
+.stop-nav-button svg{flex:none;color:var(--mint)}
+.stop-nav-button span{display:flex;flex-direction:column;gap:4px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+.stop-nav-button small{color:#7f928f;font-size:7px;letter-spacing:1.1px}
+.next-stop{justify-content:flex-end;text-align:right}
+.stop-progress{display:flex;flex-direction:column;align-items:center;gap:8px;color:#7f928f;font-size:8px;letter-spacing:1px;white-space:nowrap}
+.stop-progress>div{display:flex;align-items:center;gap:6px}
+.progress-dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#4a5a61}
+.progress-dot.active{width:19px;border-radius:8px;background:var(--mint)}
+.image-credit{margin:9px 2px 0;color:#72818e;font-size:9px}
+.image-credit a,.info-popover a{color:var(--mint);text-decoration:underline;text-underline-offset:2px}
+.info-popover a{display:inline-block;margin-top:10px;font-size:10px}
+.tour-disclaimer{max-width:760px;margin:26px auto 0;color:#74858f;font-size:10px;line-height:1.7;text-align:center}
+@media(max-width:1050px){.place-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.discover-tools{align-items:flex-start;flex-direction:column}.place-search{max-width:none;width:100%}}
+@media(max-width:850px){.destinations-section{padding:30px 22px 60px}.place-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.place-image-button{height:170px}}
+@media(max-width:560px){.destinations-section{padding:26px 15px 50px}.discover-heading h2{font-size:24px}.discover-heading{align-items:flex-start}.place-count{gap:7px}.place-count strong{font-size:26px}.place-count span{font-size:8px}.place-grid{grid-template-columns:1fr;gap:11px}.place-image-button{height:190px}.place-card-body{padding:13px}.place-card p{min-height:0}.category-filters{gap:6px}.filter-chip{padding:8px 10px}.tour-subtitle{font-size:10px}.stop-navigation{grid-template-columns:1fr 1fr;gap:10px}.stop-progress{grid-column:1/-1;grid-row:1;flex-direction:row;justify-content:center;padding-bottom:5px;border-bottom:1px solid var(--line)}.stop-nav-button{grid-row:2}.stop-nav-button span{font-size:9px}.image-credit{line-height:1.7}}
