@@ -20,7 +20,7 @@ export const PLACES = [
     description: 'Take in the historic cathedral and the square from a full 360° panoramic viewpoint.',
     panorama: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Panorama_Notre-Dame_de_Paris.jpg/3840px-Panorama_Notre-Dame_de_Paris.jpg',
     cover: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Panorama_Notre-Dame_de_Paris.jpg/1280px-Panorama_Notre-Dame_de_Paris.jpg',
-    author: 'Alexandre Duret-Lutz (Flickr contributor)',
+    author: 'gadl (Flickr contributor)',
     source: 'https://commons.wikimedia.org/wiki/File:Panorama_Notre-Dame_de_Paris.jpg'
   },
   {
