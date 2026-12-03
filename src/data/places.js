@@ -42,8 +42,8 @@ export const PLACES = [
     country: 'France',
     category: 'City life',
     description: 'Look around one of Paris’s grand historic squares in this 360° panoramic scene.',
-    panorama: 'https://live.staticflickr.com/145/410120746_b0dee8350f_o.jpg',
-    cover: 'https://live.staticflickr.com/145/410120746_b0dee8350f_o.jpg',
+    panorama: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Place_de_la_Concorde%2C_Paris_March_2007.jpg/3840px-Place_de_la_Concorde%2C_Paris_March_2007.jpg',
+    cover: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Place_de_la_Concorde%2C_Paris_March_2007.jpg/1280px-Place_de_la_Concorde%2C_Paris_March_2007.jpg',
     author: 'Alexandre Duret-Lutz',
     source: 'https://commons.wikimedia.org/wiki/File:Place_de_la_Concorde,_Paris_March_2007.jpg'
   }
