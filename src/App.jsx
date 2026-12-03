@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
@@ -48,6 +48,9 @@ function PanoramaViewer({ onReady, onError, onDirection }) {
     const sphere = new THREE.Mesh(geometry, material);
     scene.add(sphere);
 
+    const handleZoom = (event) => { camera.fov = 75 * (100 / event.detail); camera.updateProjectionMatrix(); };
+    window.addEventListener('tourvirtu:zoom', handleZoom);
+
     const loader = new THREE.TextureLoader();
     loader.setCrossOrigin('anonymous');
     loader.load(PANORAMA, (texture) => {
@@ -87,6 +90,7 @@ function PanoramaViewer({ onReady, onError, onDirection }) {
       resizeObserver.disconnect();
       renderer.domElement.removeEventListener('pointerdown', onStart);
       window.removeEventListener('pointerup', onEnd);
+      window.removeEventListener('tourvirtu:zoom', handleZoom);
       controls.dispose();
       geometry.dispose();
       material.map?.dispose();
@@ -123,7 +127,9 @@ function PanoramaViewer({ onReady, onError, onDirection }) {
 function App() {
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
-  const [zoom, setZoom] = useState(75);
+  const [zoom, setZoom] = useState(100);
+  const handleReady = useCallback(() => setLoaded(true), []);
+  const handleError = useCallback(() => setError(true), []);
   const [showInfo, setShowInfo] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const directionRef = useRef(null);
@@ -132,24 +138,11 @@ function App() {
   const rotate = (direction) => directionRef.current?.(direction);
   const changeZoom = (amount) => {
     setZoom((value) => {
-      const next = Math.max(45, Math.min(100, value + amount));
-      const camera = viewerRef.current?.querySelector('canvas');
-      // The viewer's field of view is controlled by the keyboard shortcuts and zoom UI.
+      const next = Math.max(100, Math.min(180, value + amount));
       window.dispatchEvent(new CustomEvent('tourvirtu:zoom', { detail: next }));
       return next;
     });
   };
-
-  useEffect(() => {
-    const handleZoom = (event) => {
-      const canvas = viewerRef.current?.querySelector('canvas');
-      if (!canvas) return;
-      // A CSS scale keeps zoom smooth while preserving the spherical camera view.
-      canvas.style.transform = `scale(${100 / event.detail})`;
-    };
-    window.addEventListener('tourvirtu:zoom', handleZoom);
-    return () => window.removeEventListener('tourvirtu:zoom', handleZoom);
-  }, []);
 
   const toggleFullscreen = async () => {
     const target = viewerRef.current;
@@ -214,7 +207,7 @@ function App() {
         <div className={`tour-layout ${fullscreen ? 'fullscreen-active' : ''}`}>
           <div className="viewer-column">
             <div className="viewer-frame" ref={viewerRef}>
-              <PanoramaViewer onReady={() => setLoaded(true)} onError={() => setError(true)} onDirection={directionRef} />
+              <PanoramaViewer onReady={handleReady} onError={handleError} onDirection={directionRef} />
               {!loaded && !error && <div className="viewer-loading"><div className="loader-ring" /><span>Preparing your view…</span></div>}
               {error && <div className="viewer-loading"><Info size={22} /><span>Panorama could not load. Check your connection and refresh.</span></div>}
               <div className="viewer-topline">
@@ -245,10 +238,10 @@ function App() {
             </div>
             <div className="panel-divider" />
             <div className="control-group zoom-group">
-              <div className="control-label"><span>Zoom</span><strong>{Math.round((100 - zoom) / 55 * 100 + 100)}%</strong></div>
+              <div className="control-label"><span>Zoom</span><strong>{zoom}%</strong></div>
               <div className="zoom-controls">
                 <button className="zoom-button" onClick={() => changeZoom(8)} aria-label="Zoom in"><Plus size={17} /></button>
-                <input aria-label="Zoom level" type="range" min="45" max="100" value={zoom} onChange={(event) => { setZoom(Number(event.target.value)); window.dispatchEvent(new CustomEvent('tourvirtu:zoom', { detail: Number(event.target.value) })); }} />
+                <input aria-label="Zoom level" type="range" min="100" max="180" value={zoom} onChange={(event) => { setZoom(Number(event.target.value)); window.dispatchEvent(new CustomEvent('tourvirtu:zoom', { detail: Number(event.target.value) })); }} />
                 <button className="zoom-button" onClick={() => changeZoom(-8)} aria-label="Zoom out"><Minus size={17} /></button>
               </div>
             </div>
@@ -256,7 +249,7 @@ function App() {
             <div className="control-group">
               <div className="control-label"><span>Quick actions</span></div>
               <div className="quick-actions">
-                <button onClick={() => { setZoom(75); window.dispatchEvent(new CustomEvent('tourvirtu:zoom', { detail: 75 })); rotate('right'); }}><RotateCcw size={15} /> Reset view</button>
+                <button onClick={() => { setZoom(100); window.dispatchEvent(new CustomEvent('tourvirtu:zoom', { detail: 100 })); rotate('right'); }}><RotateCcw size={15} /> Reset view</button>
                 <button onClick={toggleFullscreen}><Maximize2 size={15} /> Fullscreen</button>
               </div>
             </div>
